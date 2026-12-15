@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>lise_gcs</name>
+  <version>0.1.0</version>
+  <description>PyQt5 Ground Control Station with live judge-proof camera feed, 2D map, and field YAML editor</description>
+  <maintainer email="team@lise-iha.local">Lise IHA Team</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>lise_interfaces</exec_depend>
+  <exec_depend>lise_mission</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

@@ -1,0 +1,28 @@
+# ROS 2 colcon build artifacts
+build/
+install/
+log/
+
+# Isolated third-party builds and Python virtualenv (rebuilt per machine via README.md)
+third_party/
+
+# ArduCopter SITL runtime files
+eeprom.bin
+logs/
+terrain/
+*.tlog
+*.tlog.raw
+mav.parm
+
+# Python & test caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store

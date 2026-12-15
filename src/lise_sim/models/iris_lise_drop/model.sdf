@@ -1,0 +1,107 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="iris_lise_drop">
+    <include>
+      <uri>model://iris_with_ardupilot</uri>
+    </include>
+
+    <!-- Rigid payload bay link directly owned by iris_lise_drop for DetachableJoint resolution -->
+    <link name="payload_mount_link">
+      <pose>0 0 -0.04 0 0 0</pose>
+      <inertial>
+        <mass>0.03</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <visual name="bay_bar">
+        <geometry>
+          <box>
+            <size>0.08 0.14 0.015</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.15 0.15 0.15 1</ambient>
+          <diffuse>0.2 0.2 0.2 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="payload_mount_joint" type="fixed">
+      <parent>iris_with_ardupilot::iris_with_standoffs::base_link</parent>
+      <child>payload_mount_link</child>
+    </joint>
+
+    <!-- Single downward-facing competition camera (1 camera max per rule 10.2.2) -->
+    <link name="down_camera_link">
+      <pose>0.07 0 -0.045 0 1.5707963 0</pose>
+      <inertial>
+        <mass>0.05</mass>
+        <inertia>
+          <ixx>0.00004</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00004</iyy>
+          <iyz>0</iyz>
+          <izz>0.00004</izz>
+        </inertia>
+      </inertial>
+      <visual name="camera_housing">
+        <geometry>
+          <box>
+            <size>0.025 0.035 0.035</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.15 0.15 0.15 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="down_camera" type="camera">
+        <always_on>true</always_on>
+        <update_rate>20</update_rate>
+        <visualize>false</visualize>
+        <topic>/lise/camera/image_raw</topic>
+        <camera>
+          <camera_info_topic>/lise/camera/camera_info</camera_info_topic>
+          <horizontal_fov>1.3962634</horizontal_fov>
+          <image>
+            <width>1280</width>
+            <height>960</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.1</near>
+            <far>300</far>
+          </clip>
+        </camera>
+      </sensor>
+    </link>
+    <joint name="down_camera_joint" type="fixed">
+      <parent>iris_with_ardupilot::iris_with_standoffs::base_link</parent>
+      <child>down_camera_link</child>
+    </joint>
+
+    <!-- Slot 0: Red payload (for 2x2 m Blue Square target) -->
+    <plugin filename="gz-sim-detachable-joint-system"
+            name="gz::sim::systems::DetachableJoint">
+      <parent_link>payload_mount_link</parent_link>
+      <child_model>payload_red</child_model>
+      <child_link>body</child_link>
+      <detach_topic>/lise/payload_red/detach</detach_topic>
+    </plugin>
+
+    <!-- Slot 1: Blue payload (for 1x1 m Red Square target) -->
+    <plugin filename="gz-sim-detachable-joint-system"
+            name="gz::sim::systems::DetachableJoint">
+      <parent_link>payload_mount_link</parent_link>
+      <child_model>payload_blue</child_model>
+      <child_link>body</child_link>
+      <detach_topic>/lise/payload_blue/detach</detach_topic>
+    </plugin>
+  </model>
+</sdf>

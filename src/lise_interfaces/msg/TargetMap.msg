@@ -1,0 +1,9 @@
+std_msgs/Header header
+
+bool blue_square_locked
+geometry_msgs/Point blue_square_enu
+float32 blue_square_confidence
+
+bool red_square_locked
+geometry_msgs/Point red_square_enu
+float32 red_square_confidence

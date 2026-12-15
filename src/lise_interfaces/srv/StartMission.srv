@@ -1,0 +1,5 @@
+uint8 mission_id
+string field_yaml_path
+---
+bool success
+string message

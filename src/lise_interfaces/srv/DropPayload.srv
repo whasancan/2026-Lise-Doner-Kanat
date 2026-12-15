@@ -1,0 +1,8 @@
+uint8 SLOT_RED_PAYLOAD = 0
+uint8 SLOT_BLUE_PAYLOAD = 1
+
+uint8 slot
+---
+bool success
+geometry_msgs/Point release_enu
+string message

@@ -1,0 +1,5 @@
+# Yalnizca Gazebo SITL icin hizli acilis ve coklu gorev testi ayarlari
+# Gercek Cube Orange+ ucusu icin lise_copter.parm kullanilir (INS_GYR_CAL=1 korunur)
+INS_GYR_CAL 0
+BATT_CAPACITY 15000
+SIM_BATT_CAP_AH 15.0

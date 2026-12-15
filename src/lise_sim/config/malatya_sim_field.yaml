@@ -1,0 +1,23 @@
+# Liseler Arasi Doner Kanat - Malatya Simulasyon Saha Konfigurasyonu (ENU metre)
+field:
+  name: "malatya_sim"
+  origin_gps:
+    latitude_deg: 38.3552
+    longitude_deg: 38.2156
+    altitude_m: 862.0
+  takeoff_enu: [0.0, 0.0, 0.0]
+  takeoff_heading_enu_deg: 0.0   # +X (Dogu) yonunde Direk 1 -> Direk 2
+  finish_line_x_m: 0.0
+  pole_1_enu: [30.0, 15.0]
+  pole_2_enu: [180.0, 15.0]      # Direk 1 ile arasi tam 150.0 m
+  scan_zone_enu:
+    x_min: 55.0
+    x_max: 155.0                 # 100.0 m uzunluk
+    y_min: 25.0
+    y_max: 55.0                  # 30.0 m genislik
+  landing_zone_enu: [105.0, 0.0]
+  max_altitude_agl_m: 120.0
+  flight_limits:
+    mission1_timeout_s: 300.0    # 5 dakika
+    mission2_timeout_s: 600.0    # 10 dakika
+    max_drop_score_radius_m: 10.0

@@ -1,0 +1,264 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="malatya_field">
+    <physics name="1ms" type="ignore">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-sensors-system"
+            name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-imu-system"
+            name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-navsat-system"
+            name="gz::sim::systems::NavSat"/>
+
+    <scene>
+      <ambient>0.55 0.55 0.55 1</ambient>
+      <background>0.55 0.72 0.90 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <!-- Malatya Tulga Airport approximate coordinates -->
+    <spherical_coordinates>
+      <latitude_deg>38.3552</latitude_deg>
+      <longitude_deg>38.2156</longitude_deg>
+      <elevation>862.0</elevation>
+      <heading_deg>0</heading_deg>
+      <surface_model>EARTH_WGS84</surface_model>
+    </spherical_coordinates>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 80 0 0 0</pose>
+      <diffuse>0.9 0.9 0.85 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <direction>-0.3 0.1 -0.95</direction>
+    </light>
+
+    <!-- 200 m x 300 m grass airfield (X in [-40, 260], Y in [-70, 130]) + outer ground -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>1000 1000</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.2</mu>
+                <mu2>1.2</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="outer_grass">
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>1000 1000</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.30 0.45 0.25 1</ambient>
+            <diffuse>0.35 0.52 0.28 1</diffuse>
+          </material>
+        </visual>
+        <!-- Flight zone 300 m x 200 m center at (110, 30) -->
+        <visual name="flight_zone_grass">
+          <cast_shadows>false</cast_shadows>
+          <pose>110 30 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>300 200 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.34 0.54 0.28 1</ambient>
+            <diffuse>0.38 0.60 0.31 1</diffuse>
+          </material>
+        </visual>
+        <!-- Asphalt runway strip around takeoff origin (0, 0) -->
+        <visual name="runway_asphalt">
+          <cast_shadows>false</cast_shadows>
+          <pose>10 0 0.005 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>60 20 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.22 0.22 0.24 1</ambient>
+            <diffuse>0.28 0.28 0.30 1</diffuse>
+          </material>
+        </visual>
+        <!-- Start / Finish Line at X = 0 -->
+        <visual name="start_finish_line">
+          <cast_shadows>false</cast_shadows>
+          <pose>0 0 0.009 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.6 20 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.95 0.95 1</ambient>
+            <diffuse>1.0 1.0 1.0 1</diffuse>
+          </material>
+        </visual>
+        <!-- 30 m x 100 m scan zone boundary lines: X in [55, 155], Y in [25, 55] -->
+        <visual name="scan_border_south">
+          <cast_shadows>false</cast_shadows>
+          <pose>105 25 0.008 0 0 0</pose>
+          <geometry><box><size>100 0.3 0.004</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+        <visual name="scan_border_north">
+          <cast_shadows>false</cast_shadows>
+          <pose>105 55 0.008 0 0 0</pose>
+          <geometry><box><size>100 0.3 0.004</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+        <visual name="scan_border_west">
+          <cast_shadows>false</cast_shadows>
+          <pose>55 40 0.008 0 0 0</pose>
+          <geometry><box><size>0.3 30 0.004</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+        <visual name="scan_border_east">
+          <cast_shadows>false</cast_shadows>
+          <pose>155 40 0.008 0 0 0</pose>
+          <geometry><box><size>0.3 30 0.004</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Reference Pole 1 (Direk 1) at (30, 15) -->
+    <model name="direk_1">
+      <static>true</static>
+      <pose>30 15 0 0 0 0</pose>
+      <link name="pole_link">
+        <collision name="pole_collision">
+          <pose>0 0 6 0 0 0</pose>
+          <geometry><cylinder><radius>0.25</radius><length>12</length></cylinder></geometry>
+        </collision>
+        <visual name="pole_visual">
+          <pose>0 0 6 0 0 0</pose>
+          <geometry><cylinder><radius>0.25</radius><length>12</length></cylinder></geometry>
+          <material><ambient>0.95 0.45 0.05 1</ambient><diffuse>1.0 0.50 0.05 1</diffuse></material>
+        </visual>
+        <visual name="pole_base">
+          <pose>0 0 0.05 0 0 0</pose>
+          <geometry><cylinder><radius>1.0</radius><length>0.1</length></cylinder></geometry>
+          <material><ambient>0.9 0.9 0.9 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Reference Pole 2 (Direk 2) at (180, 15) — exact 150 m from Direk 1 -->
+    <model name="direk_2">
+      <static>true</static>
+      <pose>180 15 0 0 0 0</pose>
+      <link name="pole_link">
+        <collision name="pole_collision">
+          <pose>0 0 6 0 0 0</pose>
+          <geometry><cylinder><radius>0.25</radius><length>12</length></cylinder></geometry>
+        </collision>
+        <visual name="pole_visual">
+          <pose>0 0 6 0 0 0</pose>
+          <geometry><cylinder><radius>0.25</radius><length>12</length></cylinder></geometry>
+          <material><ambient>0.95 0.45 0.05 1</ambient><diffuse>1.0 0.50 0.05 1</diffuse></material>
+        </visual>
+        <visual name="pole_base">
+          <pose>0 0 0.05 0 0 0</pose>
+          <geometry><cylinder><radius>1.0</radius><length>0.1</length></cylinder></geometry>
+          <material><ambient>0.9 0.9 0.9 1</ambient><diffuse>1 1 1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Fixed-Wing Distractor Targets (shared runway per Figure 9; MUST be rejected by vision) -->
+    <model name="distractor_circle_10m">
+      <static>true</static>
+      <pose>90 46 0.01 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <cast_shadows>false</cast_shadows>
+          <geometry><cylinder><radius>5.0</radius><length>0.015</length></cylinder></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.40 0.40 0.44 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="distractor_circle_2m">
+      <static>true</static>
+      <pose>122 46 0.01 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <cast_shadows>false</cast_shadows>
+          <geometry><cylinder><radius>1.0</radius><length>0.015</length></cylinder></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient><diffuse>0.40 0.40 0.44 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Rotary-Wing Target 1: 2 m x 2 m Blue Square (receives RED payload) -->
+    <model name="target_blue_2x2">
+      <static>true</static>
+      <pose>90 33 0.012 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <cast_shadows>false</cast_shadows>
+          <geometry><box><size>2.0 2.0 0.016</size></box></geometry>
+          <material><ambient>0.05 0.22 0.88 1</ambient><diffuse>0.08 0.28 0.95 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Rotary-Wing Target 2: 1 m x 1 m Red Square (receives BLUE payload) -->
+    <model name="target_red_1x1">
+      <static>true</static>
+      <pose>122 33 0.012 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <cast_shadows>false</cast_shadows>
+          <geometry><box><size>1.0 1.0 0.016</size></box></geometry>
+          <material><ambient>0.88 0.08 0.08 1</ambient><diffuse>0.95 0.10 0.10 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Aircraft + Two Physically Attached Payloads at Start/Finish Line (0, 0) -->
+    <include>
+      <uri>model://iris_lise_drop</uri>
+      <name>iris_lise_drop</name>
+      <pose>0 0 0.195 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://payload_red</uri>
+      <name>payload_red</name>
+      <pose>-0.04 0.06 0.115 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://payload_blue</uri>
+      <name>payload_blue</name>
+      <pose>-0.04 -0.06 0.115 0 0 0</pose>
+    </include>
+  </world>
+</sdf>
